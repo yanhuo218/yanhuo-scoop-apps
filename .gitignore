@@ -1,0 +1,7 @@
+# Windows 生成的目录元数据
+Thumbs.db
+Desktop.ini
+
+# 临时文件和日志
+*.tmp
+*.log
