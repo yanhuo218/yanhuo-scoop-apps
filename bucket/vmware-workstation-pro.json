@@ -1,0 +1,24 @@
+{
+    "version": "17.6.4",
+    "description": "用于创建和运行虚拟机的 VMware 桌面虚拟化软件。",
+    "homepage": "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion",
+    "license": {
+        "identifier": "Proprietary"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/201853910/VMwareWorkstation/releases/download/17.0/VMware-workstation-full-17.6.4-24832109.exe#/setup.exe",
+            "hash": "10fe3a36f525d88aa133118ab3b5a16b18da88d4aa11b14d74e4164b3fb94ba9"
+        }
+    },
+    "pre_install": "if (!(is_admin)) { abort '请在管理员 PowerShell 中安装 VMware Workstation。' }",
+    "installer": {
+        "file": "setup.exe",
+        "keep": true
+    },
+    "pre_uninstall": "if (!(is_admin)) { abort '请在管理员 PowerShell 中卸载 VMware Workstation。' }",
+    "uninstaller": {
+        "file": "setup.exe",
+        "keep": true
+    }
+}

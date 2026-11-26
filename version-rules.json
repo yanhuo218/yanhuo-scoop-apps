@@ -1,0 +1,14 @@
+{
+  "vmware-workstation-pro": {
+    "repository": "201853910/VMwareWorkstation",
+    "assetPattern": "VMware-workstation-full-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9]+\\.exe",
+    "majorMin": 9,
+    "majorMax": 17,
+    "excludedVersions": [
+      "26H1",
+      "26H2"
+    ],
+    "installerName": "setup.exe",
+    "last32BitMajor": 10
+  }
+}
