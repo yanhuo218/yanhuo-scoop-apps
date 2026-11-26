@@ -3,6 +3,7 @@ name: 同步软件版本
 on:
   schedule:
     - cron: '25 14 * * *' # 新加坡时间每天 22:25
+    - cron: '46,51,56 14 26 11 *' # 首次定时运行验证
   workflow_dispatch:
 
 permissions:
