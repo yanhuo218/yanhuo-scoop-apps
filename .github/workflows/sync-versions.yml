@@ -2,8 +2,7 @@ name: 同步软件版本
 
 on:
   schedule:
-    - cron: '6 22 * * *'
-      timezone: Asia/Singapore
+    - cron: '25 14 * * *' # 新加坡时间每天 22:25
   workflow_dispatch:
 
 permissions:
