@@ -1,14 +1,36 @@
 {
   "vmware-workstation-pro": {
+    "source": "github-releases",
     "repository": "201853910/VMwareWorkstation",
-    "assetPattern": "VMware-workstation-full-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9]+\\.exe",
+    "assets": {
+      "64bit": {
+        "pattern": "VMware-workstation-full-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9]+\\.exe",
+        "rename": "setup.exe"
+      }
+    },
+    "last32BitMajor": 10,
     "majorMin": 9,
     "majorMax": 17,
     "excludedVersions": [
       "26H1",
       "26H2"
     ],
-    "installerName": "setup.exe",
-    "last32BitMajor": 10
+    "autoUpdateDefault": false
+  },
+  "grok-build": {
+    "source": "http-redirect",
+    "assets": {
+      "64bit": {
+        "url": "https://api2.cursor.sh/updates/download/golden/win32-x64-user/cursor/latest",
+        "pattern": "GrokBuildUserSetup-x64-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)\\.exe",
+        "rename": "setup.exe"
+      },
+      "arm64": {
+        "url": "https://api2.cursor.sh/updates/download/golden/win32-arm64-user/cursor/latest",
+        "pattern": "GrokBuildUserSetup-arm64-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)\\.exe",
+        "rename": "setup.exe"
+      }
+    },
+    "autoUpdateDefault": true
   }
 }

@@ -5,3 +5,7 @@ Desktop.ini
 # 临时文件和日志
 *.tmp
 *.log
+
+# Python 缓存
+__pycache__/
+*.pyc

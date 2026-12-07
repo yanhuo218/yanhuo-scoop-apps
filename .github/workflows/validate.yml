@@ -1,0 +1,32 @@
+name: 校验软件源配置
+
+on:
+  push:
+    paths:
+      - 'bucket/**'
+      - 'version-rules.json'
+      - 'versions.json'
+      - '.github/sync_versions.py'
+      - '.github/tests/**'
+  pull_request:
+    paths:
+      - 'bucket/**'
+      - 'version-rules.json'
+      - 'versions.json'
+      - '.github/sync_versions.py'
+      - '.github/tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: 校验清单与规则配置
+        run: python3 .github/sync_versions.py --check
+      - name: 运行同步脚本单元测试
+        run: python3 -m unittest discover -s .github/tests -v

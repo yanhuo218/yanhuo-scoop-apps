@@ -1,0 +1,36 @@
+{
+    "version": "3.33.23",
+    "description": "Grok Build AI 代码编辑器。",
+    "homepage": "https://www.cursor.com/",
+    "license": {
+        "identifier": "Proprietary"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/win32/x64/user-setup/GrokBuildUserSetup-x64-3.33.23.exe#/setup.exe",
+            "hash": "e1c8302265358b7858435c371b3bd4fd221102e387a8eb139992ffb95e9315fe"
+        },
+        "arm64": {
+            "url": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/win32/arm64/user-setup/GrokBuildUserSetup-arm64-3.33.23.exe#/setup.exe",
+            "hash": "3a1679b2074e441273111f6a131a87a19dde7f2a4f0af0b061b836146e4ef6ad"
+        }
+    },
+    "installer": {
+        "file": "setup.exe",
+        "args": [
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/MERGETASKS=!runcode",
+            "/DIR=\"$dir\""
+        ]
+    },
+    "uninstaller": {
+        "file": "unins000.exe",
+        "args": [
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART"
+        ]
+    }
+}
