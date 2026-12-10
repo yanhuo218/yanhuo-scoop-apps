@@ -1,0 +1,92 @@
+{
+    "version": "8.8.0",
+    "description": "抖音 Windows 桌面客户端（64 位）。",
+    "homepage": "https://www.douyin.com/",
+    "license": {
+        "identifier": "Proprietary"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/win32-x64/douyin-v8.8.0-win32-x64-douyin.exe#/dl.7z",
+            "hash": "0d0cd89b83a96e31a3063775c39bf98ffa4f4b050202a6dc124032068a3cae45"
+        },
+        "32bit": {
+            "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/win32-ia32/douyin-v8.8.0-win32-ia32-douyin.exe#/dl.7z",
+            "hash": "f05cf9c2f8e1ef24f81f7f9855daf631ac943737f89224d11538d763a2f62037"
+        }
+    },
+    "pre_install": [
+        "$verDir = Join-Path $dir $version",
+        "Expand-7zipArchive (Join-Path $dir 'app.7z') $verDir -Removal",
+        "$exeInVer = Join-Path $verDir 'douyin.exe'",
+        "$backupInVer = Join-Path $verDir 'douyin.backup'",
+        "$rootExe = Join-Path $dir 'douyin.exe'",
+        "if (Test-Path -LiteralPath $exeInVer) {",
+        "    Move-Item -LiteralPath $exeInVer -Destination $rootExe -Force",
+        "} elseif (Test-Path -LiteralPath $backupInVer) {",
+        "    Copy-Item -LiteralPath $backupInVer -Destination $rootExe -Force",
+        "} else {",
+        "    abort '未能从 app.7z 中找到 douyin.exe 或 douyin.backup。'",
+        "}",
+        "$cfgInVer = Join-Path $verDir 'launcher_config.json'",
+        "$rootCfg = Join-Path $dir 'launcher_config.json'",
+        "if (Test-Path -LiteralPath $cfgInVer) {",
+        "    Move-Item -LiteralPath $cfgInVer -Destination $rootCfg -Force",
+        "}",
+        "$launcherConfig = [ordered]@{",
+        "    app_name       = 'douyin'",
+        "    cur_path       = $version",
+        "    mid_path       = ''",
+        "    need_update    = $false",
+        "    new_path       = ''",
+        "    installer_path = ''",
+        "} | ConvertTo-Json",
+        "$utf8NoBom = New-Object System.Text.UTF8Encoding $false",
+        "[System.IO.File]::WriteAllText($rootCfg, $launcherConfig, $utf8NoBom)",
+        "Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -like '$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "post_install": [
+        "$verDir = Join-Path $dir $version",
+        "@('uninst*', 'resources\\app-update.yml', 'installer_downloader*', 'app_shell_updater*') | ForEach-Object {",
+        "    $relTarget = $_ -replace '\\\\', [System.IO.Path]::DirectorySeparatorChar",
+        "    Remove-Item -Path (Join-Path $verDir $relTarget) -Force -Recurse -ErrorAction SilentlyContinue",
+        "}",
+        "$md5Path = Join-Path $verDir 'md5.json'",
+        "if (Test-Path -LiteralPath $md5Path) {",
+        "    $md5 = Get-Content -LiteralPath $md5Path -Raw -Encoding UTF8 | ConvertFrom-Json",
+        "    if ($md5 -and $md5.files) {",
+        "        $missingKeys = @($md5.files.PSObject.Properties | Where-Object {",
+        "            $relPath = $_.Name -replace '\\\\', [System.IO.Path]::DirectorySeparatorChar",
+        "            -not (Test-Path -LiteralPath (Join-Path $verDir $relPath))",
+        "        } | ForEach-Object { $_.Name })",
+        "        foreach ($key in $missingKeys) {",
+        "            $md5.files.PSObject.Properties.Remove($key)",
+        "        }",
+        "        $utf8NoBom = New-Object System.Text.UTF8Encoding $false",
+        "        [System.IO.File]::WriteAllText($md5Path, ($md5 | ConvertTo-Json -Depth 10), $utf8NoBom)",
+        "    }",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "douyin.exe",
+            "抖音",
+            "--user-data-dir=\"$dir\\User Data\""
+        ]
+    ],
+    "persist": "User Data",
+    "checkver": {
+        "url": "https://www.douyin.com/downloadpage/pc",
+        "regex": "/douyin-pc-client/(?<id>\\d+)/releases/(?<build>\\d+)/([\\d.]+)/win32-(?:x64|ia32)/douyin-v"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/$matchId/releases/$matchBuild/$version/win32-x64/douyin-v$version-win32-x64-douyin.exe#/dl.7z"
+            },
+            "32bit": {
+                "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/$matchId/releases/$matchBuild/$version/win32-ia32/douyin-v$version-win32-ia32-douyin.exe#/dl.7z"
+            }
+        }
+    }
+}
