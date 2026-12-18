@@ -662,6 +662,18 @@
     }
   },
   "grok-build": {
+    "3.35.11": {
+      "architecture": {
+        "64bit": {
+          "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/win32/x64/user-setup/GrokBuildUserSetup-x64-3.35.11.exe#/setup.exe",
+          "hash": "0ddcae271d2080a0f57a4764bdbbdfd2862078389bd015592ce48519e2861daf"
+        },
+        "arm64": {
+          "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/win32/arm64/user-setup/GrokBuildUserSetup-arm64-3.35.11.exe#/setup.exe",
+          "hash": "28540b114787e6fed8a97c4be6f6ac37c2313fec86ed88b54cbd1f0a74f7f2bd"
+        }
+      }
+    },
     "3.35.4": {
       "architecture": {
         "64bit": {
