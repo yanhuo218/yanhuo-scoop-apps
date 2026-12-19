@@ -1,0 +1,24 @@
+{
+    "version": "2.1.2",
+    "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+    "homepage": "https://github.com/ccch1mneyyy/dsh-Go",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2.zip",
+            "hash": "d9e01f973b7e512d9ce097af70b78804664799d479ef8f9243c43b16fb05e3de"
+        }
+    },
+    "bin": [
+        [
+            "dsh_go.exe",
+            "dsh-go"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "dsh_go.exe",
+            "dsh-go"
+        ]
+    ]
+}

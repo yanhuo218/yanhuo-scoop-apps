@@ -758,5 +758,31 @@
         }
       }
     }
+  },
+  "dsh-go": {
+    "2.1.2": {
+      "architecture": {
+        "64bit": {
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2.zip",
+          "hash": "d9e01f973b7e512d9ce097af70b78804664799d479ef8f9243c43b16fb05e3de"
+        }
+      }
+    },
+    "2.1.1": {
+      "architecture": {
+        "64bit": {
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.1/dsh-go-windows-x64-2.1.1.zip",
+          "hash": "5bcfb666513919b2b9e1d71250bc20e45955a5fef82cdbf52aeb2fc23e20b856"
+        }
+      }
+    },
+    "2.1.0": {
+      "architecture": {
+        "64bit": {
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-windows-x64-2.1.0.zip",
+          "hash": "000175596f1ce89b829eb06c25bef1a0267c87951bc839b4fea55dcf6c553733"
+        }
+      }
+    }
   }
 }
