@@ -760,6 +760,14 @@
     }
   },
   "dsh-go": {
+    "2.2.0": {
+      "architecture": {
+        "64bit": {
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0.zip",
+          "hash": "5f865f489b985eb1b51aafd5311fca9c3e4d69cf870d48d27809781515562f51"
+        }
+      }
+    },
     "2.1.2": {
       "architecture": {
         "64bit": {
