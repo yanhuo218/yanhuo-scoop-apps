@@ -1,5 +1,5 @@
 {
-    "version": "3.35.11",
+    "version": "3.36.4",
     "description": "Grok Build AI 代码编辑器。",
     "homepage": "https://www.cursor.com/",
     "license": {
@@ -7,12 +7,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/win32/x64/user-setup/GrokBuildUserSetup-x64-3.35.11.exe#/setup.exe",
-            "hash": "0ddcae271d2080a0f57a4764bdbbdfd2862078389bd015592ce48519e2861daf"
+            "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/win32/x64/user-setup/GrokBuildUserSetup-x64-3.36.4.exe#/setup.exe",
+            "hash": "358bfa0992d0e9e1a7ae93104bf9b71db448ea0a2c4d0aacb4e47dff4099745a"
         },
         "arm64": {
-            "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/win32/arm64/user-setup/GrokBuildUserSetup-arm64-3.35.11.exe#/setup.exe",
-            "hash": "28540b114787e6fed8a97c4be6f6ac37c2313fec86ed88b54cbd1f0a74f7f2bd"
+            "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/win32/arm64/user-setup/GrokBuildUserSetup-arm64-3.36.4.exe#/setup.exe",
+            "hash": "1730cda48d9f20fe3d0f711eb64b202fcc2f19476f69126035afd8c96f0949ea"
         }
     },
     "installer": {
